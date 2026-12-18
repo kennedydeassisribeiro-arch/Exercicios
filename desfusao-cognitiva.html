@@ -47,8 +47,8 @@ h2{font-size:25px;line-height:1.2;margin:6px 0 10px;font-weight:800}
 .txt{font-size:17px;margin:0 0 14px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .meta span{background:var(--pale);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
-.art{background:var(--sage);border-radius:22px;padding:22px;margin-bottom:22px;display:flex;align-items:center;gap:18px;color:#fff}
-.art img{width:112px;height:140px;border-radius:16px;object-fit:cover;flex:none}
+.art{background:var(--sage);border-radius:20px;padding:16px 18px;margin-bottom:22px;display:flex;align-items:center;gap:18px;color:#fff}
+.art img{width:80px;height:100px;border-radius:14px;object-fit:cover;flex:none}
 .art p{margin:0;font-size:17px;line-height:1.35;font-weight:500}
 .art b{display:block;font-weight:800;margin-top:4px}
 textarea,.li input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:16px}
@@ -142,7 +142,7 @@ const resumo=()=>{
   return t+`\n— Kennedy Ribeiro · Psicólogo · CRP 16/3337`;
 };
 
-const art=`<div class="art"><img src="foto.jpg" alt="Kennedy Ribeiro" width="112" height="140"><p>Preparei este exercício pra você.<b>Kennedy Ribeiro</b></p></div>`;
+const art=`<div class="art"><img src="foto.jpg" alt="Kennedy Ribeiro" width="80" height="100"><p>Preparei este exercício pra você.<b>Kennedy Ribeiro</b></p></div>`;
 
 function render(){
   clearInterval(tick);tick=null;
