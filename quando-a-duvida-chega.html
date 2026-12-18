@@ -30,7 +30,7 @@ header{background:var(--deep);color:#fff;padding:18px 20px 16px}
 </style>
 <header><div class="w">
   <div class="who">
-    <img class="logo" src="foto.jpg" alt="Kennedy Ribeiro" width="42" height="42">
+    <img class="logo" src="foto-mini.jpg" alt="Kennedy Ribeiro" width="42" height="42">
     <div><b>Kennedy Ribeiro</b><small>Psicólogo · CRP 16/3337</small></div>
   </div>
   <div class="bar"><i id="prog"></i></div>
@@ -48,7 +48,7 @@ h2{font-size:25px;line-height:1.2;margin:6px 0 10px;font-weight:800}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .meta span{background:var(--pale);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
 .art{background:var(--sage);border-radius:22px;padding:22px;margin-bottom:22px;display:flex;align-items:center;gap:18px;color:#fff}
-.art img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7);flex:none}
+.art img{width:112px;height:140px;border-radius:16px;object-fit:cover;flex:none}
 .art p{margin:0;font-size:17px;line-height:1.35;font-weight:500}
 .art b{display:block;font-weight:800;margin-top:4px}
 textarea,.li input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:16px}
@@ -144,7 +144,7 @@ const resumo=()=>{
   return t+`\n— Kennedy Ribeiro · Psicólogo · CRP 16/3337`;
 };
 
-const art=`<div class="art"><img src="foto.jpg" alt="Kennedy Ribeiro" width="96" height="96"><p>Preparei este exercício pra você.<b>Kennedy Ribeiro</b></p></div>`;
+const art=`<div class="art"><img src="foto.jpg" alt="Kennedy Ribeiro" width="112" height="140"><p>Preparei este exercício pra você.<b>Kennedy Ribeiro</b></p></div>`;
 
 function render(){
   clearInterval(tick);tick=null;
