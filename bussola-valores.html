@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bússola de valores</title>
-<meta name="claude:search" content="Modelo de exercício terapêutico interativo para responder no celular, em tons de verde sálvia. A pessoa avança uma tela por vez: leitura, escolhas, escala de 0 a 10, texto livre, pausa cronometrada e lista de pequenos passos, e no final copia ou envia as respostas para o próprio WhatsApp. Parece um formulário estilo Typeform ou uma ficha de exercício de psicologia.">
+<title>Exercício</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +22,7 @@ button,textarea,input{font:inherit;color:inherit}
 header{background:var(--deep);color:#fff;padding:18px 20px 16px}
 .w{max-width:560px;margin:0 auto;width:100%}
 .who{display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+.logo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.55);background:var(--sage);flex:none}
 .who b{display:block;font-size:16px;line-height:1.2}
 .who small{font-size:13px;opacity:.85}
 .bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:16px;overflow:hidden}
@@ -31,7 +30,7 @@ header{background:var(--deep);color:#fff;padding:18px 20px 16px}
 </style>
 <header><div class="w">
   <div class="who">
-    <div class="logo" aria-hidden="true">KR</div>
+    <img class="logo" src="foto.jpg" alt="Kennedy Ribeiro" width="42" height="42">
     <div><b>Kennedy Ribeiro</b><small>Psicólogo · CRP 16/3337</small></div>
   </div>
   <div class="bar"><i id="prog"></i></div>
@@ -48,8 +47,10 @@ h2{font-size:25px;line-height:1.2;margin:6px 0 10px;font-weight:800}
 .txt{font-size:17px;margin:0 0 14px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .meta span{background:var(--pale);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
-.art{background:var(--sage);border-radius:22px;height:170px;margin-bottom:20px;position:relative;overflow:hidden}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art{background:var(--sage);border-radius:22px;padding:22px;margin-bottom:22px;display:flex;align-items:center;gap:18px;color:#fff}
+.art img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7);flex:none}
+.art p{margin:0;font-size:17px;line-height:1.35;font-weight:500}
+.art b{display:block;font-weight:800;margin-top:4px}
 textarea,.li input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:16px}
 textarea{min-height:130px;resize:vertical}
 .opts{display:grid;gap:10px}
@@ -107,6 +108,7 @@ footer a{color:inherit}
 /* ===== MOLDE DO EXERCÍCIO =====
    Cada exercício novo é só este objeto. Tipos de passo:
    intro · info · texto · escala · escolha · multipla · lista · pausa */
+/*EX_INICIO*/
 const EX={
   id:'bussola-valores',
   titulo:'Bússola de valores',
@@ -121,9 +123,11 @@ const EX={
     {tipo:'lista',id:'passos',pergunta:'Que pequenos passos você pode dar nesta semana?',dica:'Coisas pequenas e possíveis. Até 3.',qtd:3,placeholder:'Um passo pequeno',rotulo:'Pequenos passos'}
   ]
 };
+/*EX_FIM*/
 /* ============================== */
 
 const $=i=>document.getElementById(i);
+document.title=EX.titulo+' · Kennedy Ribeiro';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='ex-'+EX.id;
 let st={cur:0,r:{}};
@@ -140,11 +144,7 @@ const resumo=()=>{
   return t+`\n— Kennedy Ribeiro · Psicólogo · CRP 16/3337`;
 };
 
-const art=`<div class="art"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<circle cx="320" cy="40" r="90" fill="#fff" opacity=".12"/><circle cx="60" cy="170" r="110" fill="#3f5e48" opacity=".25"/>
-<g transform="translate(200 85)"><circle r="52" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><circle r="40" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/>
-<path d="M0-44 L9 0 L0 44 L-9 0Z" fill="#fff" opacity=".35"/><path d="M0-44 L9 0 L-9 0Z" fill="#d98c5f"/><circle r="5" fill="#fff"/>
-<text y="-58" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Manrope,sans-serif">N</text></g></svg></div>`;
+const art=`<div class="art"><img src="foto.jpg" alt="Kennedy Ribeiro" width="96" height="96"><p>Preparei este exercício pra você.<b>Kennedy Ribeiro</b></p></div>`;
 
 function render(){
   clearInterval(tick);tick=null;
