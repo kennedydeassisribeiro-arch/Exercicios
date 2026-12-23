@@ -203,5 +203,28 @@ const start=d=>{if(d&&d.r)st=d;render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
+<!--MODO_SESSAO-->
+<script>(function(){
+if(new URLSearchParams(location.search).get('s')!=='1')return;
+var st=document.createElement('style');
+st.textContent='a[href^="https://wa.me/55"],main a[href*="kennedyribeiro.com.br"],.view a[href*="kennedyribeiro.com.br"]{display:none!important}';
+document.head.appendChild(st);
+function limpaRodape(){var f=document.querySelector('footer');if(!f||f.dataset.s)return;f.dataset.s=1;
+f.querySelectorAll('span').forEach(function(x){if(/WhatsApp/.test(x.textContent))x.remove();});
+f.querySelectorAll('a').forEach(function(a){a.replaceWith(document.createTextNode(a.textContent));});
+f.innerHTML=f.innerHTML.replace(/\s*·\s*$/,'').replace(/·\s*(<\/footer>|$)/,'');}
+function ajusta(){limpaRodape();
+document.querySelectorAll('a[href^="https://wa.me/?text"]').forEach(function(a){
+var t=decodeURIComponent(a.href.split('text=')[1]||'');var b=document.createElement('button');
+b.type='button';b.className=a.className;b.textContent='Guardar minhas respostas';
+b.onclick=function(){if(navigator.share){navigator.share({text:t}).catch(function(){});}else{navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado!';});}};
+a.replaceWith(b);
+if(!document.getElementById('copy')){var c=document.createElement('button');c.type='button';c.className='act a2';c.id='copy';c.textContent='Copiar respostas';
+c.onclick=function(){navigator.clipboard.writeText(t).then(function(){c.textContent='Copiado!';},function(){c.textContent='Não deu para copiar';});};b.after(c);}
+});}
+document.addEventListener('DOMContentLoaded',ajusta);
+new MutationObserver(ajusta).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
+<!--/MODO_SESSAO-->
 </body>
 </html>
