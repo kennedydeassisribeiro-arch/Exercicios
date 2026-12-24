@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercício</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#121a15);--ink:light-dark(#1f2e25,#e8efe9);--soft:light-dark(#5e6f63,#a3b5a8);--sage:light-dark(#8faa8b,#5d7a5a);--deep:light-dark(#3f5e48,#2a4232);--card:light-dark(#ffffff,#1b261f);--line:light-dark(#d6e1d3,#2f3f34);--pale:light-dark(#e3ece0,#223028);--acc:#d98c5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:18px 20px 16px}
+.w{max-width:560px;margin:0 auto;width:100%}
+.who{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.55);background:var(--sage);flex:none}
+.who b{display:block;font-size:16px;line-height:1.2}
+.who small{font-size:13px;opacity:.85}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width .35s}
+</style>
+<header><div class="w">
+  <div class="who">
+    <img class="logo" src="foto-mini.jpg" alt="Kennedy Ribeiro" width="42" height="42">
+    <div><b>Kennedy Ribeiro</b><small>Psicólogo · CRP 16/3337</small></div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</div></header>
+
+<style>
+main{flex:1;padding:26px 20px 24px}
+.n{color:var(--deep);font-weight:700;font-size:14px}
+:root[data-theme=dark] .n{color:var(--sage)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .n{color:var(--sage)}}
+h1{font-size:34px;line-height:1.08;margin:6px 0 12px;font-weight:800}
+h2{font-size:25px;line-height:1.2;margin:6px 0 10px;font-weight:800}
+.hint{color:var(--soft);margin:0 0 18px;font-size:16px}
+.txt{font-size:17px;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.meta span{background:var(--pale);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+.art{background:var(--sage);border-radius:20px;padding:16px 18px;margin-bottom:22px;display:flex;align-items:center;gap:18px;color:#fff}
+.art img{width:80px;height:100px;border-radius:14px;object-fit:cover;flex:none}
+.art p{margin:0;font-size:17px;line-height:1.35;font-weight:500}
+.art b{display:block;font-weight:800;margin-top:4px}
+textarea,.li input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:16px}
+textarea{min-height:130px;resize:vertical}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left;font-weight:600}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--sage);flex:none;display:grid;place-items:center}
+.opt.multi .dot{border-radius:6px}
+.opt[aria-pressed=true]{border-color:var(--deep);background:var(--pale)}
+.opt[aria-pressed=true] .dot{background:var(--deep);border-color:var(--deep)}
+.opt[aria-pressed=true] .dot::after{content:"";width:8px;height:8px;border-radius:2px;background:#fff}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.scale button{aspect-ratio:1;min-height:30px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;padding:0}
+.scale button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:8px}
+.li{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.li b{width:28px;height:28px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:14px;flex:none}
+.timer{display:grid;place-items:center;margin:10px 0 18px}
+.ring{width:190px;height:190px;border-radius:50%;background:var(--pale);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:18px;border-radius:50%;background:var(--sage);opacity:.55;transform:scale(.75);transition:transform 4s ease-in-out}
+.ring.go::before{animation:breath 8s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(.7)}50%{transform:scale(1)}}
+.ring span{position:relative;font-size:40px;font-weight:800}
+.tbtn{margin-top:14px;min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid var(--deep);background:transparent;font-weight:700;cursor:pointer}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.cmp div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.cmp b{display:block;font-size:30px;line-height:1.1}
+.cmp span{font-size:13px;color:var(--soft)}
+.sum{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px}
+.act{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;border:0;font-weight:700;cursor:pointer;text-decoration:none;margin-top:10px;padding:0 14px;font-size:16px}
+.a1{background:var(--deep);color:#fff}.a2{background:var(--pale);color:var(--ink)}.a3{background:transparent;color:var(--soft);font-weight:600}
+.view{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<main><div class="w" id="view"></div></main>
+
+<style>
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.nav .w{display:flex;gap:10px}
+.nav button{flex:1;min-height:52px;border-radius:14px;border:0;font-weight:700;cursor:pointer;font-size:16px}
+.back{background:var(--pale);flex:0 0 34%!important}
+.next{background:var(--acc);color:#fff}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:16px 20px 24px}
+footer a{color:inherit}
+</style>
+<nav class="nav" id="nav"><div class="w">
+  <button class="back" id="prev" type="button">Voltar</button>
+  <button class="next" id="next" type="button">Começar</button>
+</div></nav>
+<footer>
+  Suas respostas ficam só neste celular.<br>
+  Kennedy Ribeiro · CRP 16/3337 · <span style="white-space:nowrap">WhatsApp (11) 97382-2228</span>
+</footer>
+
+<script>
+{
+/* ===== MOLDE DO EXERCÍCIO =====
+   Cada exercício novo é só este objeto. Tipos de passo:
+   intro · info · texto · escala · escolha · multipla · lista · pausa */
+/*EX_INICIO*/
+const EX={
+ "id": "o-que-aconteceu-e-o-que-eu-conclui",
+ "titulo": "O que aconteceu e o que eu concluí",
+ "passos": [
+  {
+   "tipo": "intro",
+   "titulo": "O que aconteceu e o que eu concluí",
+   "texto": "O ponto desta semana: separar o fato, o que eu senti e o que eu concluí",
+   "meta": [
+    "Leva uns cinco minutos"
+   ]
+  },
+  {
+   "tipo": "info",
+   "titulo": "Três coisas chegam quase juntas",
+   "texto": "Quando algo nos incomoda, três coisas chegam quase juntas: o que aconteceu, o que sentimos e a explicação que a nossa cabeça dá. Como tudo vem rápido, a explicação pode parecer tão certa quanto o fato. Às vezes ela está certa, às vezes está incompleta. Separar as três partes ajuda você a enxergar melhor a situação antes de decidir o que fazer."
+  },
+  {
+   "tipo": "info",
+   "titulo": "Uma foto com legenda",
+   "texto": "É como uma foto com legenda. A foto mostra o que aconteceu. A legenda é a nossa cabeça que escreve, e ela escreve rápido.\n\nSeparar não é dizer que você exagerou. O que você sente importa, mesmo quando ainda não sabe explicar tudo."
+  },
+  {
+   "tipo": "info",
+   "titulo": "Aquecimento de um minuto",
+   "texto": "Fato, sentimento ou conclusão?\n\n\"O elevador demorou quatro minutos.\"\n\n\"Fiquei impaciente, com os ombros tensos.\"\n\n\"Sinto que ninguém cuida deste prédio.\""
+  },
+  {
+   "tipo": "info",
+   "titulo": "Respostas",
+   "texto": "Fato, sentimento e conclusão. A última engana: começa com \"sinto que\", mas é uma explicação. Acontece com todo mundo."
+  },
+  {
+   "tipo": "info",
+   "titulo": "Como fazer",
+   "texto": "Nesta semana, escolha dois ou três momentos em que algo incomodou um pouco. Comece pelos pequenos. Pode anotar ou só pensar, leva uns cinco minutos.\n\nUse só com incômodos do dia a dia. Se algo deu medo ou machucou você, não precisa procurar outra explicação. Deixe o exercício de lado e traga para a gente conversar."
+  },
+  {
+   "tipo": "texto",
+   "id": "fato",
+   "pergunta": "1. O que aconteceu?",
+   "dica": "Conte só o que uma câmera teria gravado.",
+   "placeholder": "",
+   "rotulo": "O que aconteceu"
+  },
+  {
+   "tipo": "texto",
+   "id": "senti",
+   "pergunta": "2. O que eu senti?",
+   "dica": "Dê um nome à emoção e perceba onde ela apareceu no corpo. Se faltar palavra: irritação, tristeza, medo, vergonha, mágoa, decepção, cansaço. Pode ser mais de uma.",
+   "placeholder": "",
+   "rotulo": "O que eu senti"
+  },
+  {
+   "tipo": "texto",
+   "id": "conclui",
+   "pergunta": "3. O que eu concluí?",
+   "dica": "Complete: \"Eu entendi que isso queria dizer que…\" Essa é a legenda.",
+   "placeholder": "",
+   "rotulo": "O que eu concluí"
+  },
+  {
+   "tipo": "texto",
+   "id": "sei",
+   "pergunta": "4. O que eu sei e o que ainda não sei?",
+   "dica": "Se a resposta for \"ainda não sei\", tudo bem deixar assim por enquanto. Que outra legenda também caberia nessa foto? A primeira pode ser a certa. A ideia é só não fechar antes da hora.",
+   "placeholder": "",
+   "rotulo": "O que eu sei e o que ainda não sei"
+  },
+  {
+   "tipo": "texto",
+   "id": "importante",
+   "pergunta": "5. O que é importante para mim nisso?",
+   "dica": "Você não precisa fazer nada com a resposta agora, só perceber.",
+   "placeholder": "",
+   "rotulo": "O que é importante para mim nisso"
+  },
+  {
+   "tipo": "texto",
+   "id": "amiga",
+   "pergunta": "6. O que eu diria a uma amiga que sentisse o mesmo?",
+   "dica": "Diga essa frase a você também.",
+   "placeholder": "",
+   "rotulo": "O que eu diria a uma amiga"
+  },
+  {
+   "tipo": "info",
+   "titulo": "Um exemplo",
+   "texto": "A loja fechou antes do horário. O fato: a porta estava fechada às cinco. O que senti: irritação, calor no rosto. O que concluí: \"não respeitam quem vem até aqui\". O que ainda não sei: por que fecharam. Outra legenda: pode ter havido um imprevisto, ou podem mesmo não ligar para o horário. O que é importante para mim: que respeitem o meu tempo. O que eu diria a uma amiga: \"faz sentido você ter ficado irritada, você se organizou para vir\". A irritação faz sentido, e a explicação continua em aberto."
+  },
+  {
+   "tipo": "info",
+   "titulo": "Num dia difícil",
+   "texto": "Faça só os dois primeiros passos. Se esquecer, continue no dia seguinte."
+  },
+  {
+   "tipo": "info",
+   "titulo": "Num dia leve",
+   "texto": "Brinque com uma cena de filme ou série: o que a câmera mostrou e o que eu concluí sobre o personagem?"
+  },
+  {
+   "tipo": "info",
+   "titulo": "Para pensar no fim da semana",
+   "texto": "O que muda em mim quando separo o que aconteceu do que eu concluí? Traga para a gente conversar."
+  },
+  {
+   "tipo": "info",
+   "titulo": "O que vamos trabalhar nas próximas sessões",
+   "texto": "Cada ponto prepara o seguinte. A ordem pode mudar conforme o que for mais importante para você.\n\n1. Separar o fato, o que senti e o que concluí (é o ponto deste exercício). É a base dos outros: quando você sabe o que está incomodando, fica mais fácil escolher o que fazer.\n\n2. Falar mais cedo do que incomoda. O que a gente guarda costuma ir se somando e pode sair com mais força do que gostaríamos. Vamos treinar formas curtas, claras e respeitosas de dizer o que incomoda e de colocar limites, sem precisar explicar demais.\n\n3. Agradar por escolha, e não por medo. Cuidar e agradar podem ser gestos muito bons. Pesam quando parecem o preço para ser aceita. Vamos perceber quando é vontade e quando é receio, para que o seu valor não dependa da aprovação de alguém."
+  },
+  {
+   "tipo": "info",
+   "titulo": "O que vamos trabalhar nas próximas sessões",
+   "texto": "4. Lidar com a dúvida sem precisar de certeza na hora. Querer sinais de carinho é humano. Mas a certeza que vem de fora às vezes acalma por pouco tempo, e logo surge outra dúvida. Vamos fortalecer a sua capacidade de ficar um pouco com a dúvida e escolher com calma como agir.\n\n5. Diferenciar preferência, necessidade e limite. Preferência é o que eu gostaria, e dá para negociar. Necessidade é o que me faz falta para estar bem. Limite é o que eu não aceito. Saber a diferença ajuda a ser flexível no que pode mudar, sem abrir mão do que é essencial.\n\n6. Ter o meu tempo e também estar perto. Gostar da própria companhia e gostar de estar com alguém podem andar juntos. Vamos pensar em como cuidar dos dois, sem culpa e sem obrigação."
+  }
+ ]
+};
+/*EX_FIM*/
+/* ============================== */
+
+const $=i=>document.getElementById(i);
+document.title=EX.titulo+' · Kennedy Ribeiro';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ex-'+EX.id;
+let st={cur:0,r:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.r)st=s}catch(e){}
+const P=EX.passos,FIM=P.length;
+let tick=null,left=0;
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const resumo=()=>{
+  let t=`${EX.titulo}\n`;
+  P.forEach(p=>{if(!p.id)return;const v=st.r[p.id];
+    const val=Array.isArray(v)?v.filter(Boolean).map(x=>'• '+x).join('\n'):(v??'');
+    if(val!=='')t+=`\n${p.rotulo}:\n${val}\n`});
+  return t+`\n— Kennedy Ribeiro · Psicólogo · CRP 16/3337`;
+};
+
+const art=`<div class="art"><img src="foto.jpg" alt="Kennedy Ribeiro" width="80" height="100"><p>Preparei este exercício pra você.<b>Kennedy Ribeiro</b></p></div>`;
+
+function render(){
+  clearInterval(tick);tick=null;
+  const v=$('view'),p=P[st.cur];
+  $('prog').style.width=(st.cur/FIM*100)+'%';
+  $('nav').style.display=st.cur===FIM?'none':'';
+  $('prev').style.display=st.cur?'':'none';
+  $('next').textContent=st.cur===0?'Começar':st.cur===FIM-1?'Concluir':'Próximo';
+  const num=st.cur?`<div class="n">${st.cur} de ${FIM-1}</div>`:'';
+  let h='';
+  if(st.cur===FIM){
+    const s=resumo();
+    h=`<div class="n">Concluído</div><h2>Muito bem. Esse é o seu registro.</h2>
+    <p class="hint">Guarde pra reler durante a semana.</p>
+    <div class="sum" id="sum"></div>
+    <a class="act a1" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(s)}">Enviar para o meu WhatsApp</a>
+    <button class="act a2" id="copy" type="button">Copiar respostas</button>
+    <a class="act a2" target="_blank" rel="noopener" href="https://wa.me/5511973822228">Falar com Kennedy</a>
+    <button class="act a3" id="again" type="button">Fazer de novo</button>`;
+    v.innerHTML=h;v.className='view';$('sum').textContent=s;
+    $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s);$('copy').textContent='Copiado!'}catch(e){$('copy').textContent='Não deu para copiar'}setTimeout(()=>{const c=$('copy');if(c)c.textContent='Copiar respostas'},2000)};
+    $('again').onclick=()=>{st={cur:0,r:{}};save();render()};
+    snap();return;
+  }
+  const r=st.r[p.id];
+  switch(p.tipo){
+    case 'intro':h=`${art}<h1>${esc(p.titulo)}</h1><p class="txt">${esc(p.texto)}</p><div class="meta">${p.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`;break;
+    case 'info':h=`${num}<h2>${esc(p.titulo)}</h2>${p.texto.split('\n\n').map(t=>`<p class="txt">${esc(t)}</p>`).join('')}`;break;
+    case 'texto':h=`${num}<h2>${esc(p.pergunta)}</h2><p class="hint">${esc(p.dica||'')}</p><textarea id="f" placeholder="${esc(p.placeholder||'')}">${esc(r||'')}</textarea>`;break;
+    case 'escala':{let b='';for(let i=p.min;i<=p.max;i++)b+=`<button type="button" data-v="${i}" aria-pressed="${r==i}">${i}</button>`;
+      h=`${num}<h2>${esc(p.pergunta)}</h2><p class="hint">Toque num número.</p><div class="scale">${b}</div><div class="ends"><span>${esc(p.ext[0])}</span><span>${esc(p.ext[1])}</span></div>`;break}
+    case 'escolha':case 'multipla':{const m=p.tipo==='multipla',sel=m?(r||[]):[r];
+      h=`${num}<h2>${esc(p.pergunta)}</h2><p class="hint">${esc(p.dica||'Escolha uma opção.')}</p><div class="opts">${p.opcoes.map(o=>`<button type="button" class="opt${m?' multi':''}" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}"><span class="dot"></span>${esc(o)}</button>`).join('')}</div>`;break}
+    case 'lista':{const a=r||[];let l='';for(let i=0;i<p.qtd;i++)l+=`<div class="li"><b>${i+1}</b><input data-i="${i}" value="${esc(a[i]||'')}" placeholder="${esc(p.placeholder||'')}" aria-label="Item ${i+1}"></div>`;
+      h=`${num}<h2>${esc(p.pergunta)}</h2><p class="hint">${esc(p.dica||'')}</p>${l}`;break}
+    case 'pausa':h=`${num}<h2>${esc(p.titulo)}</h2><p class="txt">${esc(p.texto)}</p><div class="timer"><div class="ring" id="ring"><span id="sec">${p.segundos}</span></div><button class="tbtn" id="tb" type="button">Iniciar</button></div>`;break;
+  }
+  v.innerHTML=h;v.className='';void v.offsetWidth;v.className='view';
+  if(p.tipo==='texto')$('f').oninput=e=>{st.r[p.id]=e.target.value;save();snap()};
+  if(p.tipo==='lista')v.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{const a=st.r[p.id]||[];a[inp.dataset.i]=inp.value;st.r[p.id]=a;save();snap()});
+  if(p.tipo==='escala')v.querySelectorAll('.scale button').forEach(b=>b.onclick=()=>{st.r[p.id]=+b.dataset.v;save();render()});
+  if(p.tipo==='escolha')v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.r[p.id]=b.dataset.v;save();render()});
+  if(p.tipo==='multipla')v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{let a=st.r[p.id]||[];const o=b.dataset.v;
+    a=a.includes(o)?a.filter(x=>x!==o):(a.length<(p.max||99)?[...a,o]:a);st.r[p.id]=a;save();render()});
+  if(p.tipo==='pausa'){left=p.segundos;$('tb').onclick=()=>{
+    if(tick){clearInterval(tick);tick=null;$('ring').classList.remove('go');$('tb').textContent='Continuar';return}
+    if(left<=0)left=p.segundos;$('ring').classList.add('go');$('tb').textContent='Pausar';
+    tick=setInterval(()=>{left--;$('sec').textContent=left;if(left<=0){clearInterval(tick);tick=null;$('ring').classList.remove('go');$('tb').textContent='Recomeçar';$('sec').textContent='✓'}},1000)}}
+  snap();
+}
+const snap=()=>window.claude?.hot?.snapshot?.(()=>st);
+$('next').onclick=()=>{if(st.cur<FIM){st.cur++;save();render();scrollTo(0,0)}};
+$('prev').onclick=()=>{if(st.cur>0){st.cur--;save();render();scrollTo(0,0)}};
+const start=d=>{if(d&&d.r)st=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+<!--MODO_SESSAO-->
+<script>(function(){
+if(new URLSearchParams(location.search).get('s')!=='1')return;
+var st=document.createElement('style');
+st.textContent='a[href^="https://wa.me/55"],main a[href*="kennedyribeiro.com.br"],.view a[href*="kennedyribeiro.com.br"]{display:none!important}';
+document.head.appendChild(st);
+function limpaRodape(){var f=document.querySelector('footer');if(!f||f.dataset.s)return;f.dataset.s=1;
+f.querySelectorAll('span').forEach(function(x){if(/WhatsApp/.test(x.textContent))x.remove();});
+f.querySelectorAll('a').forEach(function(a){a.replaceWith(document.createTextNode(a.textContent));});
+f.innerHTML=f.innerHTML.replace(/\s*·\s*$/,'').replace(/·\s*(<\/footer>|$)/,'');}
+function ajusta(){limpaRodape();
+document.querySelectorAll('a[href^="https://wa.me/?text"]').forEach(function(a){
+var t=decodeURIComponent(a.href.split('text=')[1]||'');var b=document.createElement('button');
+b.type='button';b.className=a.className;b.textContent='Guardar minhas respostas';
+b.onclick=function(){if(navigator.share){navigator.share({text:t}).catch(function(){});}else{navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado!';});}};
+a.replaceWith(b);
+if(!document.getElementById('copy')){var c=document.createElement('button');c.type='button';c.className='act a2';c.id='copy';c.textContent='Copiar respostas';
+c.onclick=function(){navigator.clipboard.writeText(t).then(function(){c.textContent='Copiado!';},function(){c.textContent='Não deu para copiar';});};b.after(c);}
+});}
+document.addEventListener('DOMContentLoaded',ajusta);
+new MutationObserver(ajusta).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
+<!--/MODO_SESSAO-->
+</body>
+</html>
